@@ -1,38 +1,7 @@
-.folder-container {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  user-select: none;
-}
-
-.item-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: background 0.2s;
-}
-
-.item-row:hover {
-  background-color: #f0f0f0;
-}
-
-.actions {
-  display: none; /* Hide buttons by default */
-}
-
-.item-row:hover .actions {
-  display: flex; /* Show buttons on hover */
-  gap: 5px;
-}
-
 button {
+  margin-left: 10px;
+  background-color: transparent;
+  border: 1px dashed black;
+  padding: 0px;
   cursor: pointer;
-  border: none;
-  background: #e0e0e0;
-  border-radius: 3px;
-  font-size: 10px;
-}
-
-button:hover {
-  background: #ccc;
 }

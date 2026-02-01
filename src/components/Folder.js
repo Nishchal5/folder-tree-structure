@@ -39,7 +39,7 @@ const Folder = ({ explorer, addNewNode, deleteNode }) => {
             {explorer.name}
           </span>
           {explorer.isFolder && (
-            <div>
+            <>
               <button
                 onClick={(e) => onAdd(e, true)}
                 className="folder"
@@ -54,7 +54,7 @@ const Folder = ({ explorer, addNewNode, deleteNode }) => {
               >
                 ➕📃
               </button>
-            </div>
+            </>
           )}
           <button
             className="bin"

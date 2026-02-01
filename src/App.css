@@ -1,38 +1,38 @@
-.App {
-  text-align: center;
+.folder-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.item-row {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.item-row:hover {
+  background-color: #f0f0f0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.actions {
+  display: none; /* Hide buttons by default */
+}
+
+.item-row:hover .actions {
+  display: flex; /* Show buttons on hover */
+  gap: 5px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: #e0e0e0;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+button:hover {
+  background: #ccc;
 }

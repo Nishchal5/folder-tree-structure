@@ -1,24 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import "./App.css";
+import Folder from "./components/Folder";
+import { useTraverseTree } from "./customHooks/use-traverse-tree";
+import { explorerData } from "./mockData/explorerData";
 
 function App() {
+  const { insertNode, deleteNode } = useTraverseTree();
+
+  const [treeData, setTreeData] = useState(explorerData);
+
+  const addNewNode = (folderId, newItemName, isFolder) => {
+    const finalTree = insertNode(treeData, folderId, newItemName, isFolder);
+    setTreeData({ ...finalTree });
+  };
+  const onDeleteClick = (id) => {
+    if (id === explorerData.id) {
+      setTreeData(null);
+      return;
+    }
+    const updatedTree = deleteNode(treeData, id);
+    setTreeData({ ...updatedTree });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <h2>File Explorer</h2>
+      {treeData ? (
+        <Folder
+          explorer={treeData}
+          addNewNode={addNewNode}
+          deleteNode={onDeleteClick}
+        />
+      ) : (
+        <div className="empty-state">
+          <p>No files found.</p>
+          <button onClick={() => setTreeData(explorerData)}>
+            Restore Root
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 
